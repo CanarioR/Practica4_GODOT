@@ -1,0 +1,44 @@
+[gd_scene load_steps=9 format=3 uid="uid://duer2vmglyrhk"]
+
+[ext_resource type="PackedScene" uid="uid://dj0l0hk5tux78" path="res://src/assets/EscenarioPrincipal.glb" id="1_r122g"]
+[ext_resource type="Script" uid="uid://bdqsbwut63m6t" path="res://src/script/escenario_principal.gd" id="2_t1eg8"]
+[ext_resource type="PackedScene" uid="uid://bvsmle46aebyy" path="res://src/assets/Paloma.glb" id="2_x4uf2"]
+[ext_resource type="Script" uid="uid://b2yxlbk20lffi" path="res://src/script/jugador.gd" id="4_q62e0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_t1eg8"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r122g"]
+
+[sub_resource type="Sky" id="Sky_x4uf2"]
+sky_material = SubResource("ProceduralSkyMaterial_r122g")
+
+[sub_resource type="Environment" id="Environment_t1eg8"]
+background_mode = 2
+sky = SubResource("Sky_x4uf2")
+
+[node name="mundo" type="Node3D"]
+
+[node name="EscenarioPrincipal" parent="." instance=ExtResource("1_r122g")]
+script = ExtResource("2_t1eg8")
+
+[node name="Personaje" parent="." instance=ExtResource("2_x4uf2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.883686, 2.9251575, 5.563905)
+script = ExtResource("4_q62e0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Personaje"]
+transform = Transform3D(4.585, 0, 0, 0, 4.585, 0, 0, 0, 4.585, -0.2382946, 2.0066276, -2.393261)
+shape = SubResource("SphereShape3D_t1eg8")
+
+[node name="PivoteCamara" type="Node3D" parent="Personaje"]
+transform = Transform3D(0.48, 0, 0, 0, 0.885, 0, 0, 0, 0.545, 2.0591025, -0.017270565, 2.5377197)
+
+[node name="Camera3D" type="Camera3D" parent="Personaje/PivoteCamara"]
+transform = Transform3D(-0.9860571, 1.8366745e-09, 0.16640724, 0.025874045, 0.98783803, 0.15331838, -0.1643834, 0.15548629, -0.97406477, -8.359074, 5.3653827, -9.462505)
+fov = 128.50665
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.9742123, -0.19980963, -0.10481703, -0.20256956, 0.56992227, 0.796338, -0.09937844, 0.79703504, -0.5957006, -7.0395756, 13.0310545, 3.1030426)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_t1eg8")
